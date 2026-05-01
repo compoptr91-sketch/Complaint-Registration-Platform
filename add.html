@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Complaint | ResolveIt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">Resolve<span>It</span></a>
+            <div class="nav-links">
+                <a href="index.html">All Complaints</a>
+                <a href="add.html" class="active btn-primary">Add Complaint</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container form-page">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Register a Complaint</h2>
+                <p>Please fill out the form below to submit your issue.</p>
+            </div>
+            
+            <form id="complaint-form">
+                <div class="form-group">
+                    <label for="apiKey">Gemini API Key <small style="font-weight:normal; color:var(--text-muted);">(Required for AI features)</small></label>
+                    <input type="password" id="apiKey" name="apiKey" placeholder="AIzaSy...">
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" required placeholder="New York">
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" name="mobile" required placeholder="+1 234 567 8900">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="complaint">Complaint Details</label>
+                    <textarea id="complaint" name="complaint" rows="5" required placeholder="Describe your issue in detail..."></textarea>
+                </div>
+                
+                <button type="button" id="btn-generate-ai" class="btn-submit" style="background: linear-gradient(135deg, #4f46e5, #8b5cf6);">Generate Follow-up Question ✨</button>
+
+                <div id="ai-section" class="form-group hidden" style="background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.2); padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                    <label style="color: #6d28d9; display: flex; align-items: center; gap: 0.5rem;">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        AI Follow-up Question
+                    </label>
+                    <p id="ai-question-text" style="margin-bottom: 1rem; font-weight: 500; font-size: 1.05rem;"></p>
+                    <input type="text" id="ai-answer" name="ai-answer" placeholder="Your answer...">
+                </div>
+                
+                <button type="submit" id="btn-submit" class="btn-submit hidden">Submit Final Complaint</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 ResolveIt. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Setup form listener on add page
+        document.addEventListener('DOMContentLoaded', setupFormListener);
+    </script>
+</body>
+</html>
